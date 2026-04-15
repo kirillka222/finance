@@ -1,0 +1,43 @@
+version: '3.8'
+
+services:
+  # FastAPI приложение
+  web:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - .:/app  # Монтируем текущую директорию для разработки
+      - /app/__pycache__  # Игнорируем кеш Python
+    environment:
+      - DATABASE_URL=postgresql://user:password@db:5432/fastapi_dev
+    depends_on:
+      - db
+    command: uvicorn main:app --host 0.0.0.0 --port 8000 --reload
+
+  # PostgreSQL база данных
+  db:
+    image: postgres:15
+    environment:
+      - POSTGRES_USER=user
+      - POSTGRES_PASSWORD=password
+      - POSTGRES_DB=fastapi_dev
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql  # Опционально: SQL скрипты для инициализации
+
+  # PGAdmin (опционально - веб-интерфейс для управления БД)
+  pgadmin:
+    image: dpage/pgadmin4
+    environment:
+      - PGADMIN_DEFAULT_EMAIL=admin@admin.com
+      - PGADMIN_DEFAULT_PASSWORD=admin
+    ports:
+      - "8080:80"
+    depends_on:
+      - db
+
+volumes:
+  postgres_data:
