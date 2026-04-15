@@ -1,0 +1,80 @@
+.balance {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  flex: 1;
+}
+
+.section-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin-bottom: 8px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+.balance-info {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.balance-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid #f3f4f6;
+}
+
+.balance-item:last-child {
+  border-bottom: none;
+}
+
+.balance-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #374151;
+}
+
+.balance-total {
+  font-size: 20px;
+  font-weight: 700;
+  color: #000000;
+}
+
+.balance-income {
+  font-size: 14px;
+  font-weight: 600;
+  color: #00A36E;
+}
+
+.balance-expense {
+  font-size: 14px;
+  font-weight: 600;
+  color: #E7000B;
+}
+
+.balance-button {
+  background: #0060DE;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 8px;
+  transition: all 0.2s ease;
+  font-family: inherit;
+  width: 100%;
+}
+
+.balance-button:hover {
+  background: #0052c3;
+}
+
+.button-text {
+  display: block;
+  text-align: center;
+}

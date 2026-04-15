@@ -1,0 +1,79 @@
+.savings {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  flex: 1;
+}
+
+.section-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin-bottom: 8px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #374151;
+  margin-bottom: 2px;
+}
+
+.input-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.form-input {
+  padding: 10px 12px;
+  border: 1.5px solid #e5e7eb;
+  border-radius: 8px;
+  font-size: 14px;
+  background: white;
+  font-family: inherit;
+  width: 100%;
+  transition: all 0.2s ease;
+  color: #1f2937;
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: #0060DE;
+  box-shadow: 0 0 0 2px rgba(0, 96, 222, 0.1);
+}
+
+.form-input::placeholder {
+  color: #9ca3af;
+}
+
+.savings-button {
+  background: #0060DE;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 8px;
+  transition: all 0.2s ease;
+  font-family: inherit;
+  width: 100%;
+}
+
+.savings-button:hover {
+  background: #0052c3;
+}
+
+.button-text {
+  display: block;
+  text-align: center;
+}
